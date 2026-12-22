@@ -1,0 +1,120 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Router
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524ZAR4-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.4
+ description gateway vlan 4 azul
+ encapsulation dot1Q 4
+ ip address 10.26.0.17 255.255.255.248
+!
+interface GigabitEthernet0/0.26
+ description gestion zona 1
+ encapsulation dot1Q 26
+ ip address 10.26.0.25 255.255.255.248
+!
+interface GigabitEthernet0/0.99
+ description vlan nativa
+ encapsulation dot1Q 99 native
+ no ip address
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1.2
+ description gateway zona 2
+ encapsulation dot1Q 2
+ ip address 10.26.0.1 255.255.255.248
+!
+interface GigabitEthernet0/1.3
+ description gateway vlan 3 verde
+ encapsulation dot1Q 3
+ ip address 10.26.0.9 255.255.255.248
+!
+interface GigabitEthernet0/1.26
+ description gestion zona 2
+ encapsulation dot1Q 26
+ ip address 10.26.0.33 255.255.255.248
+!
+interface GigabitEthernet0/1.99
+ description vlan nativa
+ encapsulation dot1Q 99 native
+ no ip address
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ login
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end

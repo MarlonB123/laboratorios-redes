@@ -1,0 +1,136 @@
+!
+version 15.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Router
+!
+!
+!
+!
+!
+ip dhcp pool VLAN30
+ network 10.10.0.0 255.255.248.0
+ default-router 10.10.0.1
+ dns-server 8.8.8.8
+ domain-name wr
+!
+!
+!
+no ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+ipv6 dhcp pool DHCPV6-POOL30
+ address prefix 2000:ACAD:ACAD:30::/64 lifetime 172800 86400
+ dns-server 2001:4860:4860::8888
+ domain-name midominio.com
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 1.1.1.7 255.255.255.255
+!
+interface GigabitEthernet0/0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/0.30
+ encapsulation dot1Q 30
+ ip address 10.10.0.1 255.255.248.0
+ ipv6 address 2000:ACAD:ACAD:30::1/64
+ ipv6 nd managed-config-flag
+ ipv6 eigrp 100
+ ipv6 enable
+ ipv6 dhcp server DHCPV6-POOL30
+!
+interface GigabitEthernet0/0/0.50
+ encapsulation dot1Q 50
+ ip address 10.10.22.193 255.255.255.224
+ ipv6 eigrp 100
+!
+interface GigabitEthernet0/0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/1/0
+ ip address 200.0.0.26 255.255.255.252
+ ipv6 address 2000:ACAD:ACAD:24::2/64
+ ipv6 eigrp 100
+ clock rate 2000000
+!
+interface Serial0/1/1
+ ip address 200.0.0.37 255.255.255.252
+ ipv6 address 2000:ACAD:ACAD:36::1/64
+ ipv6 eigrp 100
+ clock rate 2000000
+!
+interface Serial0/2/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/2/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router eigrp 100
+ network 10.10.0.0 0.0.0.255
+ network 10.10.22.0 0.0.0.255
+ network 200.0.0.0
+!
+ipv6 router eigrp 100
+ no shutdown 
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
